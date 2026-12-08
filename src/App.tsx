@@ -2,6 +2,7 @@ import BubbleMenu from "./components/BubbleMenu";
 import Hero from "./components/Hero";
 import FeaturedWork from "./components/FeaturedWork";
 import CaseStudy from "./components/CaseStudy";
+import ToolsLoop from "./components/ToolsLoop";
 import { About, Contact, Footer } from "./components/Sections";
 import { useRoute, useRouteScroll } from "./lib/router";
 import { BUBBLE_MENU_ITEMS } from "./site";
@@ -38,6 +39,7 @@ export default function App() {
             </div>
             <About />
             <Contact />
+            <ToolsLoop />
           </main>
           <Footer />
         </>

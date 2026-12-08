@@ -122,21 +122,12 @@ export default function ProjectVideo({
         />
       </div>
 
-      {/* Hover affordance: states that the preview opens the case study. */}
+      {/* Hover affordance: frames the preview to show it opens the case study. */}
       {href && (
-        <>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 border border-transparent transition-colors duration-500 group-hover/preview:border-white/25"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-3 z-20 hidden items-center gap-2 rounded-full border border-ink/10 bg-paper/90 px-3.5 py-2 text-[9px] uppercase tracking-[0.16em] text-ink opacity-0 backdrop-blur-sm transition-opacity duration-300 [@media(hover:hover)]:flex group-hover/preview:opacity-100"
-          >
-            View case study
-            <span className="text-[10px]">↗</span>
-          </span>
-        </>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 border border-transparent transition-colors duration-500 group-hover/preview:border-white/25"
+        />
       )}
 
       {/* Touch: a corner control keeps playback available without swallowing the link. */}

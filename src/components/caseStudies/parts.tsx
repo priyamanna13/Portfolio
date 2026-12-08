@@ -1,5 +1,9 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useInView } from "../../lib/useInView";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /** A one-way entrance for editorial blocks, matching the homepage reveal. */
 export function Reveal({
@@ -157,14 +161,102 @@ export function Achievements({
   items: Achievement[];
   caption: string;
 }) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const header = section.querySelector<HTMLElement>(
+        "[data-achievements-header]"
+      );
+      const rows = Array.from(
+        section.querySelectorAll<HTMLElement>("[data-achievement-row]")
+      );
+
+      if (header) {
+        gsap.fromTo(
+          header,
+          { x: -36, opacity: 0.15 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: header,
+              start: "top 95%",
+              end: "top 68%",
+              scrub: 0.55,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+
+      rows.forEach((row) => {
+        const inner = row.querySelector<HTMLElement>(
+          "[data-achievement-slide]"
+        );
+        const pill = row.querySelector<HTMLElement>("[data-achievement-pill]");
+
+        if (inner) {
+          gsap.fromTo(
+            inner,
+            { x: 64, opacity: 0.12 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 94%",
+                end: "top 58%",
+                scrub: 0.65,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+
+        if (pill) {
+          gsap.fromTo(
+            pill,
+            { x: 24 },
+            {
+              x: 0,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 94%",
+                end: "top 55%",
+                scrub: 0.75,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+      });
+
+      ScrollTrigger.refresh();
+    });
+
+    return () => mm.revert();
+  }, [items]);
+
   return (
     <section
+      ref={sectionRef}
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="scroll-mt-24 bg-ink text-paper"
+      className="scroll-mt-24 overflow-x-hidden bg-ink text-paper"
     >
       <div className="mx-auto max-w-[1700px] px-5 py-14 md:px-10 md:py-20 lg:px-16">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div
+          data-achievements-header=""
+          className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 will-change-transform"
+        >
           <h2
             id="achievements-heading"
             className="text-[clamp(2.3rem,7vw,5.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.045em]"
@@ -180,34 +272,43 @@ export function Achievements({
           {items.map((item, index) => (
             <li
               key={`${item.event}-${index}`}
-              className="grid grid-cols-[2.1rem_1fr] items-start gap-4 border-b border-paper/25 py-7 md:grid-cols-[4.5rem_1fr] md:gap-8 md:py-9"
+              data-achievement-row=""
+              className="group border-b border-paper/25 transition-colors duration-300 [@media(hover:hover)]:hover:bg-paper/[0.025]"
             >
-              <span className="pt-1.5 text-[11px] tabular-nums tracking-[0.2em] text-paper/40 md:pt-3">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="min-w-0">
-                <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8">
-                  <h3 className="max-w-[25ch] text-[clamp(1.8rem,4.2vw,3.8rem)] font-bold uppercase leading-[0.94] tracking-[-0.045em] text-paper">
-                    {item.event}
-                  </h3>
-                  <span className="mt-1 inline-flex w-fit shrink-0 items-center rounded-full border border-paper/30 px-3.5 py-2 text-[10.5px] uppercase leading-none tracking-[0.15em] text-paper/85 md:mt-2">
-                    {item.recognition}
-                  </span>
-                </div>
+              <div
+                data-achievement-slide=""
+                className="grid grid-cols-[2.1rem_1fr] items-start gap-4 py-7 will-change-transform md:grid-cols-[4.5rem_1fr] md:gap-8 md:py-9"
+              >
+                <span className="pt-1.5 text-[11px] tabular-nums tracking-[0.2em] text-paper/40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover:translate-x-1 md:pt-3">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover:translate-x-2">
+                  <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8">
+                    <h3 className="max-w-[25ch] text-[clamp(1.8rem,4.2vw,3.8rem)] font-bold uppercase leading-[0.94] tracking-[-0.045em] text-paper">
+                      {item.event}
+                    </h3>
+                    <span
+                      data-achievement-pill=""
+                      className="mt-1 inline-flex w-fit shrink-0 items-center rounded-full border border-paper/55 bg-paper/[0.08] px-5 py-2.5 text-[clamp(0.875rem,1.15vw,1.0625rem)] font-semibold uppercase leading-none tracking-[0.11em] text-paper md:mt-2 md:px-6 md:py-3"
+                    >
+                      {item.recognition}
+                    </span>
+                  </div>
 
-                <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[12px] uppercase leading-[1.7] tracking-[0.13em] text-paper/55">
-                  {item.organiser && (
-                    <span className="text-paper/80">{item.organiser}</span>
+                  <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[12px] uppercase leading-[1.7] tracking-[0.13em] text-paper/55">
+                    {item.organiser && (
+                      <span className="text-paper/80">{item.organiser}</span>
+                    )}
+                    {item.meta && <span>{item.meta}</span>}
+                    {item.year && <span>{item.year}</span>}
+                  </div>
+
+                  {item.detail && (
+                    <p className="mt-3 max-w-[52rem] text-[15px] leading-[1.75] text-paper/70 md:text-[15.5px]">
+                      {item.detail}
+                    </p>
                   )}
-                  {item.meta && <span>{item.meta}</span>}
-                  {item.year && <span>{item.year}</span>}
                 </div>
-
-                {item.detail && (
-                  <p className="mt-3 max-w-[52rem] text-[15px] leading-[1.75] text-paper/70 md:text-[15.5px]">
-                    {item.detail}
-                  </p>
-                )}
               </div>
             </li>
           ))}

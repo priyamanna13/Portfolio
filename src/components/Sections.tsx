@@ -44,69 +44,69 @@ function AboutCover() {
 
 function ProfileCard() {
   return (
-    <article aria-labelledby="about-title" className="grid md:grid-cols-[30%_1fr]">
+    <article aria-labelledby="about-title" className="grid md:grid-cols-[36%_1fr]">
       {/* Portrait sits flush to the card edge and dissolves into the paper. */}
-      <div className="relative h-[156px] overflow-hidden sm:h-[200px] md:h-auto md:min-h-[540px]">
+      <div className="relative aspect-[6/5] overflow-hidden sm:aspect-[5/4] md:aspect-auto md:h-auto md:min-h-[460px]">
         <img
           src="/images/priya-portrait.webp"
           alt="Priya Manna"
           draggable={false}
-          className="about-portrait absolute inset-0 h-full w-full object-cover object-top md:object-center"
+          className="about-portrait absolute inset-0 h-full w-full object-cover object-[50%_6%] md:object-[50%_18%]"
         />
       </div>
 
-      <div className="flex flex-col px-5 pb-6 pt-5 md:min-h-[540px] md:px-9 md:pb-8 md:pt-8 lg:px-11 lg:py-9">
+      <div className="flex flex-col justify-center px-5 pb-6 pt-4 md:px-9 md:py-8 lg:px-11 lg:py-9">
         <div>
-          <p className="text-[9.5px] uppercase tracking-[0.24em] text-muted md:text-[10px]">
+          <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-muted md:text-[11px]">
             About Me
           </p>
           <h2
             id="about-title"
-            className="mt-2.5 font-serif text-[clamp(2.45rem,4.2vw,3.65rem)] leading-[0.92] tracking-[-0.02em] text-ink md:mt-3"
+            className="mt-2 font-serif text-[clamp(2.35rem,4.4vw,3.75rem)] leading-[0.94] tracking-[-0.02em] text-ink md:mt-2.5"
           >
             Priya Manna
           </h2>
-          <p className="mt-2.5 text-[9.5px] uppercase leading-[1.7] tracking-[0.16em] text-muted md:mt-3 md:text-[10px]">
+          <p className="mt-2.5 text-[10.5px] font-medium uppercase leading-[1.6] tracking-[0.15em] text-charcoal/80 md:mt-3 md:text-[11.5px]">
             Computer Engineering Student
             <span aria-hidden="true" className="mx-1.5 text-ink/35">·</span>
             Creative Technologist
           </p>
-          <p className="mt-4 max-w-[54ch] text-[12.5px] leading-[1.75] text-charcoal/80 md:mt-5 md:text-[13.5px]">
+          <p className="mt-3.5 max-w-[56ch] text-[15px] font-normal leading-[1.68] text-charcoal md:mt-4 md:text-[16px]">
             Exploring the intersection of AI, software development and creative
             design. I enjoy turning ideas into meaningful digital experiences.
           </p>
         </div>
 
-        <div className="mt-6 grid gap-5 border-t border-line pt-5 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] sm:gap-8 md:mt-auto md:pt-6">
+        <div className="mt-5 grid gap-5 border-t border-line pt-5 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:gap-8 md:mt-7 md:pt-6">
           <div>
-            <p className="text-[9px] uppercase tracking-[0.22em] text-muted">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted md:text-[10.5px]">
               Education
             </p>
-            <p className="mt-2 text-[12.5px] font-medium leading-[1.55] text-ink md:text-[13px]">
+            <p className="mt-2 text-[14px] font-semibold leading-[1.45] text-ink md:text-[15px]">
               B.E. Computer Engineering
             </p>
-            <p className="mt-0.5 text-[11.5px] leading-[1.55] text-muted">
+            <p className="mt-1 text-[13px] font-normal leading-[1.5] text-charcoal/85 md:text-[14px]">
               Thakur College of Engineering &amp; Technology (TCET)
             </p>
           </div>
 
           <div>
-            <p className="text-[9px] uppercase tracking-[0.22em] text-muted">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted md:text-[10.5px]">
               Recognition
             </p>
-            <ul className="mt-2 space-y-1.5">
+            <ul className="mt-2 space-y-2">
               {RECOGNITION.map((item) => (
                 <li
                   key={item.title}
-                  className="flex gap-2 text-[11.5px] leading-[1.55] text-charcoal md:text-[12px]"
+                  className="flex gap-2.5 text-[13px] leading-[1.5] text-charcoal md:text-[14px]"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-[0.62em] h-px w-2.5 shrink-0 bg-ink/30"
+                    className="mt-[0.62em] h-px w-2.5 shrink-0 bg-ink/35"
                   />
                   <span>
-                    {item.title}
-                    <span className="text-muted"> — {item.detail}</span>
+                    <span className="font-medium text-ink">{item.title}</span>
+                    <span className="text-charcoal/75"> — {item.detail}</span>
                   </span>
                 </li>
               ))}
@@ -114,16 +114,16 @@ function ProfileCard() {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-line pt-4 md:mt-5 md:pt-5">
-          <p className="text-[9px] uppercase tracking-[0.22em] text-muted">
+        <div className="mt-5 border-t border-line pt-4 md:mt-6 md:pt-5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted md:text-[10.5px]">
             Technical Interests
           </p>
-          <p className="mt-1.5 text-[11.5px] leading-[1.7] tracking-[0.01em] text-charcoal md:text-[12.5px]">
-            AI/ML <span aria-hidden="true" className="mx-1 text-muted">·</span>
+          <p className="mt-2 text-[13.5px] font-medium leading-[1.65] tracking-[0.01em] text-ink md:text-[14.5px]">
+            AI/ML <span aria-hidden="true" className="mx-1.5 text-muted">·</span>
             Full Stack Development
-            <span aria-hidden="true" className="mx-1 text-muted">·</span>
+            <span aria-hidden="true" className="mx-1.5 text-muted">·</span>
             UI/UX
-            <span aria-hidden="true" className="mx-1 text-muted">·</span>
+            <span aria-hidden="true" className="mx-1.5 text-muted">·</span>
             Creative Technology
           </p>
         </div>
@@ -147,16 +147,16 @@ export function About() {
         className="surface-grid pointer-events-none absolute inset-0 -z-10"
       />
 
-      <div className="mx-auto w-full max-w-[1240px] px-5 py-16 md:px-10 md:py-24 lg:px-12">
+      <div className="mx-auto w-full max-w-[1240px] px-5 pb-12 pt-14 md:px-10 md:py-24 lg:px-12">
         <ScrollStack
           className="about-stack"
           useWindowScroll
           smoothScroll={false}
           snap={false}
-          stackPosition={compact ? "8%" : "15%"}
-          holdDistance={compact ? 220 : 300}
-          itemDistance={compact ? 36 : 56}
-          itemStackDistance={compact ? 18 : 32}
+          stackPosition={compact ? "4%" : "14%"}
+          holdDistance={compact ? 0 : 380}
+          itemDistance={compact ? 32 : 52}
+          itemStackDistance={compact ? 14 : 30}
           itemScale={0.04}
           baseScale={0.96}
           dimAmount={0.12}
@@ -177,9 +177,9 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="contact-stack section-sheet relative z-[3] flex min-h-[100svh] scroll-mt-20 items-center border-t border-line bg-paper md:scroll-mt-24"
+      className="contact-stack section-sheet relative z-[3] flex scroll-mt-20 items-center border-t border-line bg-paper py-16 md:scroll-mt-24 md:pb-20 md:pt-28"
     >
-      <div className="mx-auto max-w-[1700px] px-5 py-20 md:px-10 md:py-28 lg:px-16">
+      <div className="mx-auto w-full max-w-[1700px] px-5 md:px-10 lg:px-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <Eyebrow>Contact</Eyebrow>

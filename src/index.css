@@ -110,10 +110,11 @@
   }
 }
 
-/* The incoming section sits a little higher so the pinned last screen of the
-   previous area is visibly covered by a sheet, not just followed. */
+/* On desktop, the incoming section sits higher so the pinned last screen of the
+   previous area is visibly covered by a sheet. On mobile, keep normal flow so
+   the taller About profile card is never clipped or overlapped. */
 .contact-stack {
-  margin-top: -240px;
+  margin-top: 0;
 }
 
 .section-sheet {
@@ -152,14 +153,21 @@
 .about-portrait {
   mix-blend-mode: multiply;
   filter: contrast(1.04);
-  -webkit-mask-image:
-    linear-gradient(to right, #000 64%, transparent 100%),
-    linear-gradient(to top, transparent 0%, #000 24%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, #000 64%, transparent 100%),
-    linear-gradient(to top, transparent 0%, #000 24%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 18%);
+}
+
+@media (min-width: 768px) {
+  .about-portrait {
+    -webkit-mask-image:
+      linear-gradient(to right, #000 66%, transparent 100%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, #000 66%, transparent 100%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
 }
 
 /* Scroll cue */

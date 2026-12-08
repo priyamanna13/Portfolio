@@ -269,17 +269,20 @@
   padding-bottom: 2px;
 }
 
-/* GitAtlas is recorded with a wide app window inside a vertical frame. A 3:1
-   crop removes the black surround and lets the real interface fill the media. */
+/* GitAtlas is recorded with a wide app window (1080x518) centered inside a
+   vertical 1080x1920 frame. Size the inner preview to the app's real aspect
+   ratio inside the full flex media area so it fills the container without
+   cropping the UI or adding empty white space below. */
 .work-card--gitatlas .work-card__media {
-  flex: 0 0 auto;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 1;
+  display: grid;
+  place-items: center;
+  container-type: size;
 }
 
-.work-card--gitatlas .work-card__body {
-  flex: 1 1 auto;
+.work-card--gitatlas .work-card__media > .group\/preview {
+  width: min(100cqw, calc(100cqh * 1080 / 518));
+  height: auto;
+  aspect-ratio: 1080 / 518;
 }
 
 /* Portrait projects use a tall media plate and a wider editorial side panel.
@@ -365,10 +368,6 @@
     padding-bottom: 0;
   }
 
-  .work-card--gitatlas .work-card__body {
-    justify-content: center;
-  }
-
   .work-card--portrait {
     display: flex;
     flex-direction: column;
@@ -418,10 +417,6 @@
 }
 
 @media (max-width: 699px) {
-  .work-card--gitatlas .work-card__body {
-    justify-content: center;
-  }
-
   .work-card__meta {
     gap: 6px 10px;
     font-size: 10px;
