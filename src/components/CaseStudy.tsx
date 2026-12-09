@@ -55,12 +55,9 @@ function CaseLinks({ project }: { project: Project }) {
                 href={project.live.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-ink px-5 py-3.5 text-[10px] uppercase tracking-[0.16em] text-paper transition-colors duration-300 hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40"
+                className="inline-flex items-center bg-ink px-5 py-3.5 text-[10px] uppercase tracking-[0.16em] text-paper transition-colors duration-300 hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40"
               >
                 {project.live.label}
-                <span aria-hidden="true" className="text-[12px]">
-                  ↗
-                </span>
               </a>
             )}
             {project.github && (
@@ -68,12 +65,9 @@ function CaseLinks({ project }: { project: Project }) {
                 href={project.github.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-ink/25 px-5 py-3.5 text-[10px] uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40"
+                className="inline-flex items-center border border-ink/25 px-5 py-3.5 text-[10px] uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40"
               >
                 {project.github.label}
-                <span aria-hidden="true" className="text-[12px]">
-                  ↗
-                </span>
               </a>
             )}
             <a

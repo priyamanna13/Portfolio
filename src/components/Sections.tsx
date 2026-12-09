@@ -127,6 +127,17 @@ function ProfileCard() {
             Creative Technology
           </p>
         </div>
+
+        <div className="mt-5 md:mt-6">
+          <a
+            href={LINKS.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center bg-ink px-5 py-3 text-[10.5px] uppercase tracking-[0.16em] text-paper transition-colors duration-300 hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40 md:px-6 md:py-3.5 md:text-[11px]"
+          >
+            View Resume
+          </a>
+        </div>
       </div>
     </article>
   );

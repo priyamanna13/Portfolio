@@ -4,6 +4,7 @@ export type BubbleMenuItem = {
   label: string;
   href: string;
   ariaLabel?: string;
+  external?: boolean;
   rotation?: number;
   hoverStyles?: {
     bgColor?: string;

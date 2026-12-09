@@ -2,7 +2,7 @@ export const LINKS = {
   github: "https://github.com/priyamanna13",
   linkedin: "https://linkedin.com/in/priya-manna-387284375",
   email: "mailto:priyamanna1307@gmail.com",
-  resume: "#",
+  resume: "/resume.pdf",
 };
 
 export const NAV = [
@@ -13,9 +13,7 @@ export const NAV = [
   { label: "Contact", href: LINKS.email },
 ];
 
-// No resume file ships with the portfolio yet, so RESUME falls back to the
-// education/recognition block instead of a dead "#" link. Point LINKS.resume
-// at a PDF or URL and this menu item follows it automatically.
+// Point LINKS.resume at a PDF or URL and this menu item follows it automatically.
 const RESUME_HREF = LINKS.resume === "#" ? "#about" : LINKS.resume;
 
 export const BUBBLE_MENU_ITEMS = [
@@ -47,6 +45,7 @@ export const BUBBLE_MENU_ITEMS = [
       RESUME_HREF === "#about"
         ? "Resume — education and recognition"
         : "Resume",
+    external: RESUME_HREF !== "#about",
     rotation: 8,
     hoverStyles: { bgColor: "#0E0E0C", textColor: "#FAFAF8" },
   },

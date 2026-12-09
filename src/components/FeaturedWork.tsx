@@ -80,9 +80,6 @@ function ProjectCard({
               className="work-card__action work-card__action--secondary"
             >
               {project.live.label}
-              <span className="work-card__action-arrow" aria-hidden="true">
-                ↗
-              </span>
             </a>
           )}
 
@@ -94,9 +91,6 @@ function ProjectCard({
               className="work-card__action work-card__action--secondary"
             >
               {project.github.label}
-              <span className="work-card__action-arrow" aria-hidden="true">
-                ↗
-              </span>
             </a>
           )}
 

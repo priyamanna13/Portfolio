@@ -118,19 +118,25 @@ export default function Header() {
             aria-label="Main"
             className="flex flex-1 flex-col justify-center px-5 pb-10 md:px-10 lg:px-16"
           >
-            {NAV.map((item, index) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="menu-link flex w-fit items-baseline gap-4 py-1.5 text-[13vw] font-medium leading-[1.02] tracking-[-0.035em] sm:text-[9vw] md:py-2 md:text-[clamp(2.4rem,5.2vw,4.5rem)]"
-              >
-                <span className="w-6 shrink-0 text-[10px] font-normal tracking-[0.2em] text-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {item.label}
-              </a>
-            ))}
+            {NAV.map((item, index) => {
+              const external =
+                item.href.startsWith("http") || item.href.endsWith(".pdf");
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="menu-link flex w-fit items-baseline gap-4 py-1.5 text-[13vw] font-medium leading-[1.02] tracking-[-0.035em] sm:text-[9vw] md:py-2 md:text-[clamp(2.4rem,5.2vw,4.5rem)]"
+                >
+                  <span className="w-6 shrink-0 text-[10px] font-normal tracking-[0.2em] text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-5 text-[10px] uppercase tracking-[0.2em] text-muted md:px-10 md:py-6 lg:px-16">
