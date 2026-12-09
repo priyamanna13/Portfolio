@@ -409,3 +409,83 @@
     padding-bottom: 32px;
   }
 }
+
+.bubble-menu .bubble-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bubble-menu .social-bubble {
+  width: auto;
+  min-height: var(--bubble-size);
+  height: var(--bubble-size);
+  padding: 0 6px;
+  border-radius: calc(var(--bubble-size) / 2);
+  gap: 2px;
+}
+
+.bubble-menu .social-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(46, 46, 40, 0.78);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.bubble-menu .social-link:hover {
+  background-color: rgba(14, 14, 12, 0.06);
+  color: #0e0e0c;
+}
+
+.bubble-menu .social-link:focus-visible {
+  outline: 1.5px solid rgba(14, 14, 12, 0.45);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .bubble-menu .logo-content {
+    width: auto;
+  }
+}
+
+@media (max-width: 374px) {
+  .bubble-menu .logo-bubble {
+    padding: 0 12px;
+  }
+
+  .bubble-menu .bubble-actions {
+    gap: 6px;
+  }
+
+  .bubble-menu .social-bubble {
+    padding: 0 5px;
+    gap: 0;
+  }
+
+  .bubble-menu .social-link {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (min-width: 768px) {
+  .bubble-menu .bubble-actions {
+    gap: 10px;
+  }
+
+  .bubble-menu .social-bubble {
+    padding: 0 9px;
+    gap: 4px;
+  }
+
+  .bubble-menu .social-link {
+    width: 44px;
+    height: 44px;
+  }
+}

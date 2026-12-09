@@ -53,6 +53,7 @@ export default function BubbleMenu({
   menuContentColor = '#111',
   useFixedPosition = false,
   items,
+  socialLinks,
   animationEase = 'back.out(1.5)',
   animationDuration = 0.5,
   staggerDelay = 0.12
@@ -195,17 +196,41 @@ export default function BubbleMenu({
           </span>
         </div>
 
-        <button
-          type="button"
-          className={`bubble toggle-bubble menu-btn ${isMenuOpen ? 'open' : ''}`}
-          onClick={handleToggle}
-          aria-label={menuAriaLabel}
-          aria-pressed={isMenuOpen}
-          style={{ background: menuBg }}
-        >
-          <span className="menu-line" style={{ background: menuContentColor }} />
-          <span className="menu-line short" style={{ background: menuContentColor }} />
-        </button>
+        <div className="bubble-actions">
+          {socialLinks?.length ? (
+            <div
+              className="bubble social-bubble"
+              aria-label="Social links"
+              style={{ background: menuBg }}
+            >
+              {socialLinks.map(item => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noreferrer' : undefined}
+                  className="social-link"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            className={`bubble toggle-bubble menu-btn ${isMenuOpen ? 'open' : ''}`}
+            onClick={handleToggle}
+            aria-label={menuAriaLabel}
+            aria-pressed={isMenuOpen}
+            style={{ background: menuBg }}
+          >
+            <span className="menu-line" style={{ background: menuContentColor }} />
+            <span className="menu-line short" style={{ background: menuContentColor }} />
+          </button>
+        </div>
       </nav>
       {showOverlay && (
         <div

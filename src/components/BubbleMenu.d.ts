@@ -11,6 +11,13 @@ export type BubbleMenuItem = {
   };
 };
 
+export type BubbleMenuSocialLink = {
+  label: string;
+  href: string;
+  icon: ReactNode;
+  external?: boolean;
+};
+
 export type BubbleMenuProps = {
   logo: ReactNode | string;
   onMenuClick?: (open: boolean) => void;
@@ -21,6 +28,7 @@ export type BubbleMenuProps = {
   menuContentColor?: string;
   useFixedPosition?: boolean;
   items?: BubbleMenuItem[];
+  socialLinks?: BubbleMenuSocialLink[];
   animationEase?: string;
   animationDuration?: number;
   staggerDelay?: number;

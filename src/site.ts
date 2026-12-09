@@ -10,7 +10,7 @@ export const NAV = [
   { label: "Work", href: "#work" },
   { label: "About Me", href: "#about" },
   { label: "Resume", href: LINKS.resume },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: LINKS.email },
 ];
 
 // No resume file ships with the portfolio yet, so RESUME falls back to the
@@ -52,7 +52,7 @@ export const BUBBLE_MENU_ITEMS = [
   },
   {
     label: "CONTACT",
-    href: "#contact",
+    href: LINKS.email,
     ariaLabel: "Contact",
     rotation: -8,
     hoverStyles: { bgColor: "#0E0E0C", textColor: "#FAFAF8" },
